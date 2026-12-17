@@ -1,0 +1,13 @@
+{
+  "name": "escape-from-edo",
+  "type": "webgl",
+  "build": "powershell -ExecutionPolicy Bypass -File build-webgl.ps1",
+  "build_output": "webgl",
+  "build_committed": false,
+  "build_note": "Not built yet: needs Unity 2020.3.26f1 + WebGL module with an activated licence. Once built, webgl/ (Brotli + decompression fallback) is committed to the repo; serve it as static files.",
+  "start": null,
+  "port_env": "PORT",
+  "health": "/index.html",
+  "byo_keys": false,
+  "env_needed": []
+}
