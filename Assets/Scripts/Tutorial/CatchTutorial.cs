@@ -25,9 +25,10 @@ public class CatchTutorial : MonoBehaviour
         transform.position = new Vector2(player.position.x, player.position.y);
     }
 
-    private void FixedUpdate()
+    private void LateUpdate()
     {
-        //when the mouse button is down the deflect (collider component see start function) will be activated for 0.5 frames before the disable deflect method is called
+        //when the mouse button is down the deflect (collider component see start function) will be activated for 0.5 seconds before the disable deflect method is called
+        //(polled per frame: GetMouseButtonDown in FixedUpdate misses clicks on frames with no physics step)
         if (Input.GetMouseButtonDown(1))
         {
             deflect.enabled = true;

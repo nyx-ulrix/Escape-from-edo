@@ -26,6 +26,12 @@ public class MainMenu : MonoBehaviour
 
         ////get the enemy speed form the player prefs to set teh slider location
         freq.value = PlayerPrefs.GetFloat("SpawnTime");
+
+        // a slider only fires OnValueChanged when its value changes; on a first visit the saved
+        // prefs are 0 and get clamped to the slider minimum, which may equal the default, so
+        // read the clamped values back or the game starts with 0 kunai speed / spawn time
+        frequencyMax = freq.value;
+        enemySpeed = speed.value;
     }
 
     public void Game()
