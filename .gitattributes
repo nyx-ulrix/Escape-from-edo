@@ -1,2 +1,8 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+*.unityweb binary
+*.wasm binary
+*.mp4 binary
+*.gif binary
+*.png binary
+*.webp binary

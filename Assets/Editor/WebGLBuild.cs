@@ -14,6 +14,9 @@ public static class WebGLBuild
         // fallback adds a JS decompressor so the build loads even if the server
         // doesn't send Content-Encoding: br headers
         PlayerSettings.WebGL.decompressionFallback = true;
+        // the UI was laid out at 1920x1080, so keep the web canvas 16:9
+        PlayerSettings.defaultWebScreenWidth = 960;
+        PlayerSettings.defaultWebScreenHeight = 540;
 
         var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
         {
