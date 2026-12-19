@@ -2,7 +2,9 @@
 
 A 2D endless runner where a ninja swings through a cherry-blossom forest on a grappling rope, deflecting incoming kunai to score. Built in Unity (C#) for the Diploma in Game Design and Development, 2022.
 
-![Gameplay: the ninja swinging from a sakura tree as a kunai flies in](docs/media/gameplay.webp)
+![Gameplay: the ninja swings between sakura trees and deflects a kunai](docs/media/gameplay.gif)
+
+Full recording from the WebGL build: [docs/media/gameplay.mp4](docs/media/gameplay.mp4)
 
 > **Skills demonstrated:** C#, Unity 2020.3 (2D physics, `DistanceJoint2D`, `LineRenderer`, uGUI, `PlayerPrefs`), procedural endless-level spawning, grappling-hook physics, raycast input, scene management, game-state and pause handling, 3D low-poly assets in a 2D game.
 
@@ -14,6 +16,14 @@ A 2D endless runner where a ninja swings through a cherry-blossom forest on a gr
 - **Difficulty sliders.** The main menu sets kunai speed (1–50) and the longest gap between kunai (4–13 s). Settings and the high score are saved with `PlayerPrefs`.
 - **Tutorial level.** A fixed course with slow kunai. Falling resets it; deflecting one kunai clears it.
 - **Pause and game over.** Esc pauses and resumes. Hitting the ground or a kunai ends the run and shows the score.
+
+## Screens
+
+| Main menu | Swinging |
+|---|---|
+| ![Main menu with difficulty sliders, high score, Tutorial and Start](docs/media/main-menu.png) | ![The ninja on a rope between two sakura trees, a kunai incoming](docs/media/swing.png) |
+| **Game over** | **Tutorial** |
+| ![Game-over panel with score, high score, Menu and Restart](docs/media/game-over.png) | ![Tutorial course start with the left-click hint](docs/media/tutorial.png) |
 
 ## Controls
 
@@ -55,7 +65,7 @@ Unity **2020.3.26f1** (LTS), C#, Unity 2D physics, uGUI + TextMesh Pro, low-poly
 
 ## Run it
 
-- **In the browser:** a WebGL build is planned (see [Building](docs/building.md)); the live link will be added here once it's deployed.
+- **In the browser:** the Brotli-compressed WebGL build is committed in [`webgl/`](webgl). Serve it with any static server (`python -m http.server 8000 --directory webgl`) and open http://localhost:8000. The live link will be added here once it's deployed.
 - **In the editor:** open the folder in Unity Hub with editor 2020.3.26f1, open `Assets/Scenes/Main Menu.unity` and press Play.
 
 ## Docs

@@ -25,10 +25,11 @@ From the repo root:
 .\build-webgl.ps1
 ```
 
-This runs Unity in batch mode with `-executeMethod WebGLBuild.Build`, which:
+This runs Unity in batch mode with `-executeMethod WebGLBuild.Build`. The script waits for Unity to exit (it's a GUI-subsystem program, so a plain `& Unity.exe` returns at once). It also points `UPM_CACHE_ROOT` at `Library/upm-cache`, because the shared package cache under `%LOCALAPPDATA%` can fail with `EPERM` when another Unity process holds it. The build method:
 
 - sets the product name to "Escape from Edo",
 - uses **Brotli** compression with the **decompression fallback** turned on, so the build loads on any static host even if it doesn't send `Content-Encoding: br` (if your host does send the right headers you can turn the fallback off for slightly faster loads),
+- sets the web canvas to 960×540 (16:9, matching the UI's 1920×1080 reference layout),
 - builds the three scenes into `webgl/` and writes the log to `build.log`.
 
 In the editor, the same build is under **Build > WebGL (Brotli)**.
@@ -43,4 +44,4 @@ Then open http://localhost:8000. Opening `index.html` straight from disk won't w
 
 ## Deploying
 
-`deploy/deployer.json` describes the app for the shared deployer: type `webgl`, static files from `webgl/`, health check `/index.html`, no API keys. Commit `webgl/` once it's built (use Git LFS if it grows past ~50 MB) and set `build_committed` to `true` in the manifest.
+`deploy/deployer.json` describes the app for the shared deployer: type `webgl`, static files from `webgl/`, health check `/index.html`, no API keys. The built `webgl/` (about 7 MB) is committed. After a rebuild, commit it again (use Git LFS if it ever grows past ~50 MB).
