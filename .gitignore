@@ -37,3 +37,6 @@ sysinfo.txt
 *.unitypackage
 build.log
 Logs/
+
+# the committed WebGL player (served by the deployer)
+!webgl/Build/
