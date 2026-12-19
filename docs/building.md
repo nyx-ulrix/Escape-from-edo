@@ -44,4 +44,4 @@ Then open http://localhost:8000. Opening `index.html` straight from disk won't w
 
 ## Deploying
 
-`deploy/deployer.json` describes the app for the shared deployer: type `webgl`, static files from `webgl/`, health check `/index.html`, no API keys. The built `webgl/` (about 7 MB) is committed. After a rebuild, commit it again (use Git LFS if it ever grows past ~50 MB).
+The live build is at https://edo.liewjiaen.com. `deploy/deployer.json` describes the app for the shared deployer: type `webgl`, static files from `webgl/`, health check `/index.html`, no API keys. The built `webgl/` (about 7 MB) is committed. After a rebuild, commit it again (use Git LFS if it ever grows past ~50 MB).
