@@ -1,5 +1,7 @@
 # Architecture
 
+How the scenes and scripts fit together. For each system step by step, see [implementation.md](implementation.md).
+
 ## Scenes
 
 | Scene | Build index | Role |
@@ -26,7 +28,7 @@ The world never scrolls. The ninja moves through it, and helper objects copy the
 
 ## Endless spawning
 
-Trees and islands use a **spawner + checker** pair of trigger colliders:
+Trees use a **spawner + checker** pair of trigger colliders:
 
 ```mermaid
 sequenceDiagram
@@ -42,14 +44,14 @@ sequenceDiagram
     T-->>C: OnTriggerEnter2D / Exit2D keep treeSpawned up to date
 ```
 
-As a tree passes behind the spawner, the spawner asks the checker whether there is already a tree further ahead. If not, it spawns one there. This keeps roughly even spacing with no timers. Islands work the same way with a random height (20–25). The `Destroy` trigger 50 units behind removes anything tagged `Tree`, `Island` or `Enemy`, so the object count stays flat.
+As a tree passes behind the spawner, the spawner asks the checker whether there is already a tree further ahead. If not, it spawns one there. This keeps roughly even spacing with no timers. Islands use only the spawner: each island that passes it creates the next one 25 units ahead of the player, at a random whole-number height from 20 to 24. An `IslandChecker` exists, but `IslandSpawn` never reads it. The `Destroy` trigger 50 units behind removes anything tagged `Tree`, `Island` or `Enemy`, so the object count stays flat.
 
-Kunai use a timer instead: `EnemySpawn.Spawn()` instantiates one, then re-`Invoke`s itself after `Random.Range(timeMin, timeMax)` seconds (1 s up to the menu's frequency value). It stops spawning once `Ninja.lose` is true.
+Kunai use a timer instead: `EnemySpawn.Spawn()` instantiates one, then re-`Invoke`s itself after `Random.Range(timeMin, timeMax)` seconds (3 s, as set in the scene, up to the menu's frequency value). It stops spawning once `Ninja.lose` is true.
 
 ## Rope system (`RopeSystemPoint`)
 
 1. Each frame the mouse is converted to world space with `Camera.main.ScreenToWorldPoint`.
-2. On left click, `Physics2D.Raycast` with zero distance tests whether the cursor is over a collider (a tree or island).
+2. On left click, `Physics2D.Raycast` with zero distance tests whether the cursor is over a collider. There is no layer or tag filter, so any collider counts, not only trees and islands.
 3. On a hit: play the rope sound, add a (5, 5) impulse, store the point, set `DistanceJoint2D.distance` to the current player-to-point distance and enable the joint. The joint keeps the ninja at a fixed rope length, which gives the pendulum swing from 2D physics.
 4. `UpdateRopePositions` moves the anchor rigidbody to the hook point and draws the `LineRenderer` from the hook point to the ninja.
 5. A second left click calls `ResetRope()`, which disables the joint and clears the line.

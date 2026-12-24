@@ -13,7 +13,7 @@ Fixed. The canvases used *Constant Pixel Size* but were laid out on a 1920×1080
 That's the design: the ninja starts in mid-air. Left-click the canopy up and to the right straight away. The tutorial practises this.
 
 **Left click does nothing.**
-The rope only attaches when the cursor is over a collider (a tree canopy or a floating island). Clicking the sky does nothing. Clicking while the rope is attached releases it.
+The rope only attaches when the cursor is over a collider. Aim for a tree canopy or a floating island. Clicking the sky does nothing. Clicking while the rope is attached releases it.
 
 **The browser build shows "Unable to parse Build/…" or a decompression error.**
 The server is serving the `.br` files with the wrong headers. The build script turns on the decompression fallback, so a rebuild with `build-webgl.ps1` fixes it. Alternatively, configure the server to send `Content-Encoding: br` for `*.br`.
@@ -29,6 +29,12 @@ Only if you open it with a different editor version. A later 2020.3 patch is saf
 
 **How do I reset my high score?**
 In the editor: Edit > Clear All PlayerPrefs. In the browser: clear the site data for the page.
+
+**The rope grabbed something that isn't a tree or an island.**
+The click accepts any collider, including the floor, kunai and invisible trigger zones. Click again to let go. See [limitations](implementation.md#limitations).
+
+**My high score didn't save.**
+It is saved when a run ends by losing. Leaving through the pause menu doesn't save it.
 
 **Can I play with a keyboard only?**
 No: aiming the rope needs the mouse. Esc pauses and resumes.

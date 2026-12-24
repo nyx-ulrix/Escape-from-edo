@@ -9,7 +9,7 @@ Stay in the air as long as you can and deflect as many kunai as possible. Your s
 | Control | Effect |
 |---|---|
 | **Enemy Speed** slider (1–50) | How fast kunai fly towards you. |
-| **Enemy frequency** slider (4–13) | The *longest* gap, in seconds, between two kunai. The shortest gap is always 1 s, so sliding it left means more kunai. |
+| **Enemy frequency** slider (4–13) | The *longest* gap, in seconds, between two kunai. The shortest gap is always 3 s, so sliding it left means more kunai. |
 | **Start** | Saves both sliders and starts a run. |
 | **Tutorial** | Opens the practice course. |
 
@@ -25,7 +25,7 @@ Your high score and both slider positions are remembered between sessions (in th
 
 ## Tips
 
-- Clicking empty sky does nothing: the rope only attaches if the cursor is over a tree or island collider.
+- Clicking empty sky does nothing: the rope needs a collider under the cursor. Aim for trees and islands. Other objects, such as the floor, also count, so a low click can pull you the wrong way.
 - Longer ropes give bigger, slower swings; short ropes are quick but drop you sooner.
-- Kunai spawn at your height (±2 units), 25 units ahead. If you're swinging high you can often let them pass underneath.
+- Kunai spawn 25 units ahead, from 2 units below your height to 1 above. If you're swinging high you can often let them pass underneath.
 - Right-click a moment early: the 0.5 s window covers the kunai's arrival.

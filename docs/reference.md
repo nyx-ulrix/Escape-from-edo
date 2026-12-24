@@ -10,10 +10,10 @@ All scripts are `MonoBehaviour`s in `Assets/Scripts/`. Public fields are set in 
 | `RopeSystemPoint` | `ropeHingeAnchor`, `ropeJoint` (`DistanceJoint2D`), `ropeRenderer` (`LineRenderer`), `ropeVFX`, `player` (`Ninja`), `GameIsPaused` (`UserInterface`), `PauseState` | Grappling rope. See [architecture](architecture.md#rope-system-ropesystempoint). |
 | `Catch` | `player`, `Shuriken` (score) | Follows the player. Right click enables its trigger collider for 0.5 s; an `Enemy` that touches it is destroyed and `Shuriken` goes up by 1. |
 | `UserInterface` | `pauseUI`, `loseUI`, `scoreTXT`, `pauseTXT`, `GameIsPaused`, `catchScript`, `score`, `highscore`, `highscoretext`, `player` | HUD score and high score; Esc toggles `Pause()` / `Resume()`; buttons call `Restart()` and `Menu()`. |
-| `EnemySpawn` | `player`, `enemy` (kunai prefab), `range`, `timeMin` (1), `timeMax` (from prefs), `charater` (`Ninja`) | Spawns a kunai 25 units ahead at player height ±2, then re-invokes itself after a random delay. |
+| `EnemySpawn` | `player`, `enemy` (kunai prefab), `range`, `timeMin` (3 in the scene, 1 by default in code), `timeMax` (from prefs), `charater` (`Ninja`) | Spawns a kunai 25 units ahead, at player height −2, −1, 0 or +1, then re-invokes itself after a random delay. |
 | `KunaiMovement` | `rb`, `speed` (from prefs) | Sets a constant leftward velocity on `Start`. |
 | `TreeSpawn` / `TreeChecker` | `tree`, `player`, `check` / `player`, `treeSpawned` | Endless tree spawning (spawner + checker). |
-| `IslandSpawn` / `IslandChecker` | `island`, `player`, `range`, `check` / `player`, `islandSpawned` | Endless floating islands at a random height of 20–25. |
+| `IslandSpawn` / `IslandChecker` | `island`, `player`, `range`, `check` / `player`, `islandSpawned` | Endless floating islands at a random whole-number height of 20–24. `check` is assigned but never read. |
 | `Destroy` | `player` | Trigger 50 units behind the player that destroys `Tree`, `Island` and `Enemy` objects. |
 | `CameraFollow` | `Player` | Camera at player + (0.5, 0.5), z = −10. |
 | `FloorMoveScript` | `Player` | Keeps the deadly floor under the player. |
